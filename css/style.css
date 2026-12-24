@@ -354,3 +354,19 @@ form .btn{justify-content:center}
   .marquee__track img[aria-hidden]{display:none}
   .marquee{-webkit-mask-image:none;mask-image:none}
 }
+
+/* ---------- plain white page (no blue backdrop, no floating sheet) ---------- */
+html,body{background:#fff;overflow-x:clip}
+body::before{display:none}
+.sheet{max-width:1320px;margin:0 auto;border-radius:0;box-shadow:none;overflow:visible}
+.nav{background:transparent}
+.nav::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav.stuck{box-shadow:none}
+.nav.stuck::before{box-shadow:0 10px 30px rgba(6,22,63,.08)}
+.intro{margin-inline:0}
+.intro__tile--l,.intro__tile--r{border-radius:var(--r-lg)}
+@media (max-width:900px){
+  .sheet{margin:0;border-radius:0}
+  .intro__tile--l,.intro__tile--r{border-radius:var(--r-md)}
+}
