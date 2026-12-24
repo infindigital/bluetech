@@ -286,3 +286,71 @@ form .btn{justify-content:center}
   .faq details p{padding-right:0}
   .map{height:320px}
 }
+
+/* ---------- refinements ---------- */
+.sheet{overflow:clip}
+
+/* sticky header */
+.nav{position:sticky;top:0;z-index:40;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:padding .3s,box-shadow .3s}
+.nav.stuck{padding-block:14px;box-shadow:0 12px 34px rgba(6,22,63,.1)}
+.nav__links a{position:relative}
+.nav__links>li>a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav__links>li>a:hover::after,.nav__links>li>a[aria-current=page]::after{transform:scaleX(1)}
+.has-sub>a::before{content:"";order:2;width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+
+/* hero entrance + rating chip */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero__img{animation:settle 2.2s cubic-bezier(.2,.7,.2,1) both}
+.hero__body>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero__body>*:nth-child(2){animation-delay:.12s}
+.hero__body>*:nth-child(3){animation-delay:.24s}
+.hero__body>*:nth-child(4){animation-delay:.36s}
+.hero__chip{position:absolute;right:34px;bottom:34px;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:18px;background:rgba(10,16,36,.5);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;animation:rise .9s .55s cubic-bezier(.2,.7,.2,1) both}
+.avatars{display:flex}
+.avatars img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.avatars img+img{margin-left:-12px}
+.hero__chip b{display:block;font:400 20px/1.1 var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 20}
+.hero__chip span{font-size:12px;color:rgba(255,255,255,.75)}
+
+/* media hover */
+.split__media img,.duo img,.intro__tile img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.split__media:hover img,.intro__tile:hover img{transform:scale(1.05)}
+.tile{transition:border-color .25s,transform .25s,box-shadow .25s}
+.tile:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:0 18px 40px rgba(6,22,63,.08)}
+.dark__grid .tile:hover{border-color:rgba(255,255,255,.45);box-shadow:none}
+.pills li{transition:background .2s,color .2s,border-color .2s}
+.pills li:hover{background:var(--navy-deep);border-color:var(--navy-deep);color:#fff}
+.quote{transition:transform .25s,box-shadow .25s}
+.quote:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(6,22,63,.1)}
+.quote blockquote::before{content:"";display:block;width:30px;height:22px;margin-bottom:18px;background:var(--navy);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M0 22V12C0 5 4 1 11 0v4c-3 1-5 3-5 6h5v12H0zm17 0V12c0-7 4-11 11-12v4c-3 1-5 3-5 6h5v12H17z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M0 22V12C0 5 4 1 11 0v4c-3 1-5 3-5 6h5v12H0zm17 0V12c0-7 4-11 11-12v4c-3 1-5 3-5 6h5v12H17z'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.stats b span{display:inline;font:inherit;color:inherit;margin:0}
+
+/* partners marquee */
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marquee__track{display:flex;gap:18px;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee img{width:200px;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;flex:none}
+@keyframes marquee{to{transform:translateX(calc(-50% - 9px))}}
+
+/* floating whatsapp */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px}
+
+@media (max-width:900px){
+  .nav__links{top:calc(100% + 6px);left:var(--pad);right:var(--pad)}
+  .nav__links>li>a::after,.has-sub>a::before{display:none}
+  .hero{flex-direction:column;align-items:flex-start;justify-content:center;gap:28px}
+  .hero__chip{position:static}
+  .marquee img{width:150px}
+  .wa{width:50px;height:50px;right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero__img,.hero__body>*,.hero__chip{animation:none}
+  .marquee__track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+  .marquee__track img[aria-hidden]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+}
